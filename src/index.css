@@ -40,11 +40,12 @@ a {
 }
 
 
-/* Map control */
+/* Map control - Container */
 #control-panel {
   background-color: hsl(0, 0%, 100%, 0.6);
   backdrop-filter: blur(10px);
   position: absolute;
+  overflow-x: hidden;
 
   /* For mobile view */
   @media (max-width: 767.8px) {
@@ -126,6 +127,8 @@ a {
   }
 }
 
+
+/* Map control - Category select */
 #category-select {
   display: flex;
   flex-wrap: nowrap;
@@ -143,7 +146,7 @@ a {
   margin: 0.5rem;
   padding: 0.5rem;
   border-radius: 50%;
-  transition: background-color linear 0.1s;
+  transition: background-color 0.1s linear;
 }
 #category-select > label > input {
   display: none;
@@ -152,7 +155,7 @@ a {
   width: 2rem;
   height: 2rem;
   mask: alpha center / 2rem 2rem no-repeat;
-  transition: background-color linear 0.1s;
+  transition: background-color 0.1s linear;
 }
 /* Reason of '!important': 'mask:' in '#category-select > label > div' is higher priority in default */
 #category-all        + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/all.svg")        !important; }
@@ -167,3 +170,22 @@ a {
 #category-select > label:has(#category-experience) { background-color: hsl(300, 100%, 90%); }
 #category-select > label:has(#category-view)       { background-color: hsl(150, 100%, 90%); }
 #category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
+
+
+/* Map control - Info view */
+#spot-is-detail-view {
+  display: none;
+}
+
+#spot-list, #spot-detail {
+  position: absolute;
+  overflow-y: scroll;
+  transition: left 0.2s ease-in-out;
+  padding: 2rem;
+  width: 100%;
+  top: 5rem;
+}
+#spot-list   { left: 0; }
+#spot-detail { left: 100%; }
+#control-panel:has(#spot-is-detail-view:checked) > #spot-list   { left: -100%; }
+#control-panel:has(#spot-is-detail-view:checked) > #spot-detail { left: 0%; }
