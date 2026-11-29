@@ -53,7 +53,7 @@ a {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 5rem;
+    height: 6rem;
   }
   /* For PC view */
   @media (min-width: 768px) {
@@ -125,3 +125,45 @@ a {
     transform: rotate(90deg) scaleY(-1);
   }
 }
+
+#category-select {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  margin: 0 auto;
+  width: fit-content;
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 2rem;
+
+  @media (max-width: 767.8px) { margin-top: 2rem; } /* For mobile view */
+  @media (min-width: 768px)   { margin-top: 1rem; } /* For PC view */
+}
+#category-select > label {
+  display: block;
+  margin: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background-color linear 0.1s;
+}
+#category-select > label > input {
+  display: none;
+}
+#category-select > label > div {
+  width: 2rem;
+  height: 2rem;
+  mask: alpha center / 2rem 2rem no-repeat;
+  transition: background-color linear 0.1s;
+}
+/* Reason of '!important': 'mask:' in '#category-select > label > div' is higher priority in default */
+#category-all        + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/all.svg")        !important; }
+#category-near       + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/near.svg")       !important; }
+#category-eat        + div { background-color: hsl( 30, 100%, 40%); mask-image: url("./icons/eat.svg")        !important; }
+#category-experience + div { background-color: hsl(300, 100%, 40%); mask-image: url("./icons/experience.svg") !important; }
+#category-view       + div { background-color: hsl(150, 100%, 40%); mask-image: url("./icons/view.svg")       !important; }
+#category-select > label:not(:has(input:checked)) > div { background-color: hsl(0, 0%, 20%); }
+#category-select > label:has(#category-all)        { background-color: hsl(240, 100%, 90%); }
+#category-select > label:has(#category-near)       { background-color: hsl(240, 100%, 90%); }
+#category-select > label:has(#category-eat)        { background-color: hsl( 30, 100%, 90%); }
+#category-select > label:has(#category-experience) { background-color: hsl(300, 100%, 90%); }
+#category-select > label:has(#category-view)       { background-color: hsl(150, 100%, 90%); }
+#category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
