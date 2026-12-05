@@ -4,7 +4,7 @@
 body {
   font-size: 16px;
   font-family: sans-serif;
-
+  color: hsl(0, 0%, 20%);
   margin: 0;
   padding: 0;
   position: relative;
@@ -24,7 +24,6 @@ a {
 #map-attr {
   background-color: hsl(0, 0%, 100%, 0.9);
   padding: 0 0.5em;
-
   position: absolute;
   top: 0;
   right: 0;
@@ -134,7 +133,7 @@ a {
   flex-wrap: nowrap;
   justify-content: center;
   margin: 0 2rem;
-  background-color: hsl(0, 0%, 100%);
+  background-color: hsl(0, 0%, 95%);
   border-radius: 2rem;
 
   @media (max-width: 767.8px) { margin-top: 3rem; } /* For mobile view */
@@ -189,7 +188,30 @@ a {
   @media (max-width: 767.8px) { max-height: calc(100vh / 1.618 - 7rem); top: 7rem; } /* For mobile view */
   @media (min-width: 768px)   { max-height: calc(100vh         - 6rem); top: 6rem; } /* For PC view */
 }
+#spot-detail {
+  padding-top: 4rem;
+}
 #spot-list   { left: 0; }
 #spot-detail { left: 100%; }
 #control-panel:has(#spot-is-detail-view:checked) > #spot-list   { left: -100%; }
 #control-panel:has(#spot-is-detail-view:checked) > #spot-detail { left: 0%; }
+
+#spot-detail > label {
+  display: block;
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  border-radius: 1rem;
+  background-color: hsl(0, 0%, 95%);
+}
+#spot-detail > label > div {
+  width: 4rem;
+  height: 2rem;
+  background-color: hsl(0, 0%, 20%);
+  mask: alpha center / 2rem 2rem no-repeat;
+  mask-image: url("./icons/back.svg");
+  transition: background-color 0.2s linear;
+}
+#spot-detail > label:hover > div {
+  background-color: hsl(0, 0%, 50%);
+}
