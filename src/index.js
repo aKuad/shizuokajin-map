@@ -18,5 +18,11 @@ window.addEventListener("load", () => {
     maxZoom: 19
   }).addTo(map_main);
 
-  new Marker([34.71077565341678, 137.73122903636886]).addTo(map_main);
+  const marker = new Marker([34.71077565341678, 137.73122903636886]).addTo(map_main);
+  marker.on('click', () => {
+    document.getElementById('spot-is-detail-view').checked = true;
+  });
+  map_main.on('click', () => {
+    document.getElementById('spot-is-detail-view').checked = false;
+  });
 });
