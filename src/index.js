@@ -21,8 +21,21 @@ window.addEventListener("load", () => {
   const marker = new Marker([34.71077565341678, 137.73122903636886]).addTo(map_main);
   marker.on('click', () => {
     document.getElementById('spot-is-detail-view').checked = true;
+    history.pushState(null, '', new URL(location.href).hash = "#スポット名1");
   });
   map_main.on('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
+    history.pushState(null, '', location.pathname);
+  });
+
+  document.querySelector('#spot-detail > label').addEventListener('click', () => {
+    history.pushState(null, '', location.pathname);
+  });
+
+  window.addEventListener('hashchange', (e) => {
+    if(new URL(e.newURL).hash)
+      document.getElementById('spot-is-detail-view').checked = true;
+    else
+      document.getElementById('spot-is-detail-view').checked = false;
   });
 });
