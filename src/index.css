@@ -39,6 +39,13 @@ a {
 }
 
 
+/* Map marker style */
+.map-marker-current    { filter: hue-rotate(-240deg); } /* Default is blue (240deg), then -240 for red (0def) */
+.map-marker-eat        { filter: hue-rotate(-210deg); }
+.map-marker-experience { filter: hue-rotate(  90deg); }
+.map-marker-view       { filter: hue-rotate( -60deg); }
+
+
 /* Map control - Container */
 #control-panel {
   background-color: hsl(0, 0%, 100%, 0.6);
@@ -170,7 +177,7 @@ a {
 #category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
 
 
-/* Map control - Info view */
+/* Map control - Content container */
 #spot-is-detail-view {
   display: none;
 }
@@ -214,4 +221,66 @@ a {
 }
 #spot-detail > label:hover > div {
   background-color: hsl(0, 0%, 50%);
+}
+
+
+/* Map control - List content */
+#spot-list > a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid hsl(0, 0%, 80%);
+}
+#spot-list > a:last-child {
+  border-bottom: none;
+}
+
+#spot-list > a > article {
+  display: grid;
+  grid-template-columns: 4rem 2rem auto;
+  margin: 2rem 0;
+}
+
+#spot-list > a > article > img {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  place-self: center;
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+#spot-list > a > article > h2 {
+  grid-column-start: 3;
+  grid-row-start: 1;
+  font-size: 1.618rem;
+  font-weight: bold;
+  margin: 0 0 0.5em 0;
+}
+
+#spot-list > a > article > p {
+  grid-column-start: 3;
+  grid-row-start: 2;
+  margin: 0;
+}
+
+
+/* Map control - Detail content */
+#spot-detail > h2 {
+  font-size: 1.618rem;
+  font-weight: bold;
+  margin: 0 0 1em 0;
+}
+
+#spot-detail > h3 {
+  font-weight: bold;
+  padding-top: 1em;
+  margin: 0 0 1em 0;
+  border-top: 1px solid hsl(0, 0%, 80%);
+}
+
+#spot-detail > p {
+  margin: 1em 0;
 }
