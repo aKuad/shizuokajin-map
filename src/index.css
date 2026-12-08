@@ -235,13 +235,13 @@ a {
   border-bottom: none;
 }
 
-#spot-list > a > article {
+#spot-list article {
   display: grid;
   grid-template-columns: 4rem 2rem auto;
   margin: 2rem 0;
 }
 
-#spot-list > a > article > img {
+#spot-list article > img {
   grid-column: 1;
   grid-row: 1 / span 2;
   place-self: center;
@@ -252,7 +252,7 @@ a {
   object-fit: cover;
 }
 
-#spot-list > a > article > h2 {
+#spot-list article > h2 {
   grid-column-start: 3;
   grid-row-start: 1;
   font-size: 1.618rem;
@@ -260,7 +260,7 @@ a {
   margin: 0 0 0.5em 0;
 }
 
-#spot-list > a > article > p {
+#spot-list article > p {
   grid-column-start: 3;
   grid-row-start: 2;
   margin: 0;
@@ -268,19 +268,19 @@ a {
 
 
 /* Map control - Detail content */
-#spot-detail > h2 {
+#spot-detail h2 {
   font-size: 1.618rem;
   font-weight: bold;
   margin: 0 0 1em 0;
 }
 
-#spot-detail > h3 {
+#spot-detail h3 {
   font-weight: bold;
   padding-top: 1em;
   margin: 0 0 1em 0;
   border-top: 1px solid hsl(0, 0%, 80%);
 }
 
-#spot-detail > p {
+#spot-detail p {
   margin: 1em 0;
 }
