@@ -1,0 +1,4 @@
+[
+{"name":"スポット名3","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分C","address":"○○市○○区","google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.60,137.75]},
+{"name":"スポット名4","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分D","address":"○○市○○区","google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.55,137.75]}
+]
