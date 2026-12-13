@@ -23,13 +23,15 @@ window.addEventListener("load", () => {
     document.getElementById('spot-is-detail-view').checked = true;
     history.pushState(null, '', new URL(location.href).hash = "#スポット名1");
   });
+
+  // Detail view closing
   map_main.on('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
-    history.pushState(null, '', location.pathname);
+    history.pushState(null, '', location.pathname); // Remove URL '#...'
   });
-
-  document.querySelector('#spot-detail > label').addEventListener('click', () => {
-    history.pushState(null, '', location.pathname);
+  document.querySelector('#spot-detail > button').addEventListener('click', () => {
+    document.getElementById('spot-is-detail-view').checked = false;
+    history.pushState(null, '', location.pathname); // Remove URL '#...'
   });
 
   window.addEventListener('hashchange', (e) => {

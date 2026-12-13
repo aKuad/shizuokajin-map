@@ -203,15 +203,17 @@ a {
 #control-panel:has(#spot-is-detail-view:checked) > #spot-list   { left: -100%; }
 #control-panel:has(#spot-is-detail-view:checked) > #spot-detail { left: 0%; }
 
-#spot-detail > label {
+#spot-detail > button {
   display: block;
   position: absolute;
   top: 1rem;
   left: 2rem;
   border-radius: 1rem;
   background-color: hsl(0, 0%, 95%);
+  border: none;
+  outline: none;
 }
-#spot-detail > label > div {
+#spot-detail > button > div {
   width: 4rem;
   height: 2rem;
   background-color: hsl(0, 0%, 20%);
@@ -219,7 +221,7 @@ a {
   mask-image: url("./icons/back.svg");
   transition: background-color 0.2s linear;
 }
-#spot-detail > label:hover > div {
+#spot-detail > button:hover > div {
   background-color: hsl(0, 0%, 50%);
 }
 
