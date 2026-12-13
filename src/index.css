@@ -164,13 +164,11 @@ a {
 }
 /* Reason of '!important': 'mask:' in '#category-select > label > div' is higher priority in default */
 #category-all        + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/all.svg")        !important; }
-#category-near       + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/near.svg")       !important; }
 #category-eat        + div { background-color: hsl( 30, 100%, 40%); mask-image: url("./icons/eat.svg")        !important; }
 #category-experience + div { background-color: hsl(300, 100%, 40%); mask-image: url("./icons/experience.svg") !important; }
 #category-view       + div { background-color: hsl(150, 100%, 40%); mask-image: url("./icons/view.svg")       !important; }
 #category-select > label:not(:has(input:checked)) > div { background-color: hsl(0, 0%, 20%); }
 #category-select > label:has(#category-all)        { background-color: hsl(240, 100%, 90%); }
-#category-select > label:has(#category-near)       { background-color: hsl(240, 100%, 90%); }
 #category-select > label:has(#category-eat)        { background-color: hsl( 30, 100%, 90%); }
 #category-select > label:has(#category-experience) { background-color: hsl(300, 100%, 90%); }
 #category-select > label:has(#category-view)       { background-color: hsl(150, 100%, 90%); }
@@ -233,9 +231,6 @@ a {
   color: inherit;
   border-bottom: 1px solid hsl(0, 0%, 80%);
 }
-#spot-list > a:last-child {
-  border-bottom: none;
-}
 
 #spot-list article {
   display: grid;
@@ -268,6 +263,10 @@ a {
   grid-row-start: 2;
   margin: 0;
 }
+
+*:has(#category-all:not(:checked)) *:has(#category-eat:not(:checked))        .spot-item-category-eat        { display: none; }
+*:has(#category-all:not(:checked)) *:has(#category-experience:not(:checked)) .spot-item-category-experience { display: none; }
+*:has(#category-all:not(:checked)) *:has(#category-view:not(:checked))       .spot-item-category-view       { display: none; }
 
 
 /* Map control - Detail content */
