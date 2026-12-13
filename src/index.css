@@ -286,3 +286,26 @@ a {
 #spot-detail p {
   margin: 1em 0;
 }
+
+#spot-detail-images {
+  margin: 1em 0;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  white-space: nowrap;
+  height: 10rem;
+}
+#spot-detail-images a, #spot-detail-images img {
+  display: inline-block;
+  height: 100%;
+}
+#spot-detail-images > a:not(:last-child) > img {
+  margin-right: 5px;
+}
+#spot-detail-images > a:first-child > img {
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}
+#spot-detail-images > a:last-child > img {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
