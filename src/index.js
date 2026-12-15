@@ -35,7 +35,12 @@ window.addEventListener("load", () => {
     spots_array.forEach(detail_data => {
       const thumbnail = detail_data.images.length ? `./gallery/${detail_data.images[0]}` : "./icons/no-image.svg";
       const str_to_elem_converter = document.createElement('div');
-      str_to_elem_converter.innerHTML = `<a href="#${detail_data.name}" class="spot-item-category-${category}"><article><img src="${thumbnail}"><h2>${detail_data.name}</h2><p>${detail_data.kind} - ${detail_data.address}</p></article></a>`;
+      str_to_elem_converter.innerHTML =
+        `<a href="#${detail_data.name}" class="spot-item-category-${category}"><article>` +
+        `<img src="${thumbnail}">` +
+        `<h2>${detail_data.name}</h2>` +
+        `<p>${detail_data.theme} - ${detail_data.address}</p>` +
+        `</article></a>`;
       const list_elem = str_to_elem_converter.firstElementChild;
       document.getElementById('spot-list').appendChild(list_elem);
 
@@ -77,9 +82,9 @@ window.addEventListener("load", () => {
     const images_html = spot_detail.images ? `<div id="spot-detail-images">${image_html.join('')}</div>` : '';
 
     document.getElementById('spot-detail-content').innerHTML =
-      `<h2>${spot_detail.name}</h2><p>${spot_detail.kind}</p>${images_html}` +
+      `<h2>${spot_detail.name}</h2><p>${spot_detail.theme}</p>${images_html}` +
       `<h3>特徴</h3>${desc_html}<p>情報提供 - ${spot_detail.author}</p>` +
-      `<h3>経路</h3><p>${spot_detail.address}</p>` +
+      `<h3>経路</h3><p>${spot_detail.kind} - ${spot_detail.address}</p>` +
       `<p><a target="_blank" href="${spot_detail.google_maps_url}">Google マップで開く</a></p><p><a target="_blank" href="${spot_detail.apple_maps_url}">Apple マップで開く</a></p>`;
 
     document.getElementById('spot-is-detail-view').checked = true;
