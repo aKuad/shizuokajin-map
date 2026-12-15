@@ -5,7 +5,7 @@
 import { DefaultIcon, LeafletMap, Marker, TileLayer } from './leaflet/leaflet.js';
 
 
-window.addEventListener("load", () => {
+window.addEventListener("load", async () => {
   // Map init
   const map_main = new LeafletMap('map-main', { attributionControl: false });
 
@@ -54,13 +54,13 @@ window.addEventListener("load", () => {
     });
   }
 
-  fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat'));
-  fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience'));
-  fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'));
+  await fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat'));
+  await fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience'));
+  await fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'));
 
 
   // Detail view print
-  window.addEventListener('hashchange', (e) => {
+  window.addEventListener('hashchange', e => {
     const spot_name = decodeURI(new URL(e.newURL).hash).slice(1); // slice() for remove first '#'
 
     // When blank hash, close process then no print
@@ -89,6 +89,11 @@ window.addEventListener("load", () => {
 
     document.getElementById('spot-is-detail-view').checked = true;
   });
+
+
+  // Dispatch detail print when load with hash existing URL
+  if(location.hash)
+    window.dispatchEvent(new HashChangeEvent('hashchange', { newURL: location.href }));
 
 
   // Detail view closing
