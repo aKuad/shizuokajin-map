@@ -39,6 +39,13 @@ a {
 }
 
 
+/* Map marker style */
+.map-marker-current    { filter: hue-rotate(-240deg); } /* Default is blue (240deg), then -240 for red (0def) */
+.map-marker-eat        { filter: hue-rotate(-210deg); }
+.map-marker-experience { filter: hue-rotate(  90deg); }
+.map-marker-view       { filter: hue-rotate( -60deg); }
+
+
 /* Map control - Container */
 #control-panel {
   background-color: hsl(0, 0%, 100%, 0.6);
@@ -53,7 +60,7 @@ a {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 6rem;
+    height: 8rem;
   }
   /* For PC view */
   @media (min-width: 768px) {
@@ -157,20 +164,18 @@ a {
 }
 /* Reason of '!important': 'mask:' in '#category-select > label > div' is higher priority in default */
 #category-all        + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/all.svg")        !important; }
-#category-near       + div { background-color: hsl(240, 100%, 60%); mask-image: url("./icons/near.svg")       !important; }
 #category-eat        + div { background-color: hsl( 30, 100%, 40%); mask-image: url("./icons/eat.svg")        !important; }
 #category-experience + div { background-color: hsl(300, 100%, 40%); mask-image: url("./icons/experience.svg") !important; }
 #category-view       + div { background-color: hsl(150, 100%, 40%); mask-image: url("./icons/view.svg")       !important; }
 #category-select > label:not(:has(input:checked)) > div { background-color: hsl(0, 0%, 20%); }
 #category-select > label:has(#category-all)        { background-color: hsl(240, 100%, 90%); }
-#category-select > label:has(#category-near)       { background-color: hsl(240, 100%, 90%); }
 #category-select > label:has(#category-eat)        { background-color: hsl( 30, 100%, 90%); }
 #category-select > label:has(#category-experience) { background-color: hsl(300, 100%, 90%); }
 #category-select > label:has(#category-view)       { background-color: hsl(150, 100%, 90%); }
 #category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
 
 
-/* Map control - Info view */
+/* Map control - List content container */
 #spot-is-detail-view {
   display: none;
 }
@@ -196,15 +201,17 @@ a {
 #control-panel:has(#spot-is-detail-view:checked) > #spot-list   { left: -100%; }
 #control-panel:has(#spot-is-detail-view:checked) > #spot-detail { left: 0%; }
 
-#spot-detail > label {
+#spot-detail > button {
   display: block;
   position: absolute;
   top: 1rem;
   left: 2rem;
   border-radius: 1rem;
   background-color: hsl(0, 0%, 95%);
+  border: none;
+  outline: none;
 }
-#spot-detail > label > div {
+#spot-detail > button > div {
   width: 4rem;
   height: 2rem;
   background-color: hsl(0, 0%, 20%);
@@ -212,6 +219,91 @@ a {
   mask-image: url("./icons/back.svg");
   transition: background-color 0.2s linear;
 }
-#spot-detail > label:hover > div {
+#spot-detail > button:hover > div {
   background-color: hsl(0, 0%, 50%);
+}
+
+
+/* Map control - List content */
+#spot-list > a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid hsl(0, 0%, 80%);
+}
+
+#spot-list article {
+  display: grid;
+  grid-template-columns: 4rem 2rem auto;
+  margin: 2rem 0;
+}
+
+#spot-list article > img {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  place-self: center;
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.5rem;
+  background-color: hsl(0, 0%, 95%);
+  object-fit: cover;
+}
+
+#spot-list article > h2 {
+  grid-column-start: 3;
+  grid-row-start: 1;
+  font-size: 1.618rem;
+  font-weight: bold;
+  margin: 0 0 0.5em 0;
+}
+
+#spot-list article > p {
+  grid-column-start: 3;
+  grid-row-start: 2;
+  margin: 0;
+}
+
+*:has(#category-all:not(:checked)) *:has(#category-eat:not(:checked))        .spot-item-category-eat        { display: none; }
+*:has(#category-all:not(:checked)) *:has(#category-experience:not(:checked)) .spot-item-category-experience { display: none; }
+*:has(#category-all:not(:checked)) *:has(#category-view:not(:checked))       .spot-item-category-view       { display: none; }
+
+
+/* Map control - Detail content */
+#spot-detail h2 {
+  font-size: 1.618rem;
+  font-weight: bold;
+  margin: 0 0 1em 0;
+}
+
+#spot-detail h3 {
+  font-weight: bold;
+  padding-top: 1em;
+  margin: 0 0 1em 0;
+  border-top: 1px solid hsl(0, 0%, 80%);
+}
+
+#spot-detail p {
+  margin: 1em 0;
+}
+
+#spot-detail-images {
+  margin: 1em 0;
+  overflow-x: scroll;
+  white-space: nowrap;
+}
+#spot-detail-images img {
+  display: inline-block;
+  height: 10rem;
+}
+#spot-detail-images > a:not(:last-child) > img {
+  margin-right: 5px;
+}
+#spot-detail-images > a:first-child > img {
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}
+#spot-detail-images > a:last-child > img {
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
 }
