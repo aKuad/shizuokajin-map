@@ -23,7 +23,7 @@ window.addEventListener("load", () => {
   /**
    * @typedef {SpotDataCollection}
    * @property {Object} detail_data Spot detail data dictionary - came from JSON
-   * @property {HTMLAnchorElement} list_item HTML element of view on spot list
+   * @property {HTMLAnchorElement} list_elem HTML element of view on spot list
    * @property {Marker} marker Map marker of the spot on map
    */
   /**
