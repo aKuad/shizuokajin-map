@@ -54,6 +54,38 @@ window.addEventListener("load", () => {
   fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'));
 
 
+  // Detail view print
+  window.addEventListener('hashchange', (e) => {
+    const spot_name = decodeURI(new URL(e.newURL).hash).slice(1); // slice() for remove first '#'
+
+    // When blank hash, close process then no print
+    if(!spot_name) {
+      document.getElementById('spot-is-detail-view').checked = false;
+      return;
+    }
+
+    // When invalid spot name
+    if(!spots[spot_name]) {
+      document.getElementById('spot-detail-content').innerHTML = `<h2>不明なスポット名</h2><p>スポット '${spot_name}' は存在しません。URL が破損しているか、入力を間違っていると思われます。</p>`;
+      document.getElementById('spot-is-detail-view').checked = true;
+      return;
+    }
+
+    const spot_detail = spots[spot_name].detail_data;
+    const desc_html = spot_detail.desc.split('\n').map(line => `<p>${line}</p>`).join('');
+    const image_html  = spot_detail.images.map(image_url => `<a target="_blank" href="./gallery/${image_url}"><img src="./gallery/${image_url}"></a>`)
+    const images_html = spot_detail.images ? `<div id="spot-detail-images">${image_html.join('')}</div>` : '';
+
+    document.getElementById('spot-detail-content').innerHTML =
+      `<h2>${spot_detail.name}</h2><p>${spot_detail.kind}</p>${images_html}` +
+      `<h3>特徴</h3>${desc_html}<p>情報提供 - ${spot_detail.author}</p>` +
+      `<h3>経路</h3><p>${spot_detail.address}</p>` +
+      `<p><a target="_blank" href="${spot_detail.google_maps_url}">Google マップで開く</a></p><p><a target="_blank" href="${spot_detail.apple_maps_url}">Apple マップで開く</a></p>`;
+
+    document.getElementById('spot-is-detail-view').checked = true;
+  });
+
+
   // Detail view closing
   map_main.on('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
@@ -62,12 +94,5 @@ window.addEventListener("load", () => {
   document.querySelector('#spot-detail > button').addEventListener('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
     history.pushState(null, '', location.pathname); // Remove URL '#...'
-  });
-
-  window.addEventListener('hashchange', (e) => {
-    if(new URL(e.newURL).hash)
-      document.getElementById('spot-is-detail-view').checked = true;
-    else
-      document.getElementById('spot-is-detail-view').checked = false;
   });
 });
