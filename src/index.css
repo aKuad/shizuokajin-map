@@ -40,10 +40,10 @@ a {
 
 
 /* Map marker style */
-.map-marker-current    { filter: hue-rotate(-240deg); } /* Default is blue (240deg), then -240 for red (0def) */
-.map-marker-eat        { filter: hue-rotate(-210deg); }
-.map-marker-experience { filter: hue-rotate(  90deg); }
-.map-marker-view       { filter: hue-rotate( -60deg); }
+.map-marker-current    { filter: hue-rotate(-200deg); } /* Default is light blue (200deg), then -200 for red (0def) */
+.map-marker-eat        { filter: hue-rotate(-170deg); }
+.map-marker-experience { filter: hue-rotate( 100deg); }
+.map-marker-view       { filter: hue-rotate( -50deg); }
 
 
 /* Map control - Container */
