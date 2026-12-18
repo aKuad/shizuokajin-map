@@ -44,6 +44,9 @@ a {
 .map-marker-eat        { filter: hue-rotate(-170deg); }
 .map-marker-experience { filter: hue-rotate( 100deg); }
 .map-marker-view       { filter: hue-rotate( -50deg); }
+*:has(#category-all:not(:checked)) *:has(#category-eat:not(:checked))        .map-marker-eat        { display: none; }
+*:has(#category-all:not(:checked)) *:has(#category-experience:not(:checked)) .map-marker-experience { display: none; }
+*:has(#category-all:not(:checked)) *:has(#category-view:not(:checked))       .map-marker-view       { display: none; }
 
 
 /* Map control - Container */
