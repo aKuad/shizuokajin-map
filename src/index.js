@@ -4,6 +4,8 @@
 
 import { DefaultIcon, LeafletMap, Marker, TileLayer } from './leaflet/leaflet.js';
 
+import { create_spot_list_item_of, create_spot_detail_of } from './util.js';
+
 
 window.addEventListener("load", async () => {
   // Map init
@@ -33,15 +35,7 @@ window.addEventListener("load", async () => {
 
   function register_as_spots(spots_array, category) {
     spots_array.forEach(detail_data => {
-      const thumbnail = detail_data.images.length ? `./gallery/${detail_data.images[0]}` : "./icons/no-image.svg";
-      const str_to_elem_converter = document.createElement('div');
-      str_to_elem_converter.innerHTML =
-        `<a href="#${detail_data.name}" class="spot-item-category-${category}"><article>` +
-        `<img src="${thumbnail}">` +
-        `<h2>${detail_data.name}</h2>` +
-        `<p>${detail_data.theme} - ${detail_data.address}</p>` +
-        `</article></a>`;
-      const list_elem = str_to_elem_converter.firstElementChild;
+      const list_elem = create_spot_list_item_of(detail_data, category);
       document.getElementById('spot-list').appendChild(list_elem);
 
       const marker_icon = new DefaultIcon();
@@ -76,16 +70,8 @@ window.addEventListener("load", async () => {
       return;
     }
 
-    const spot_detail = spots[spot_name].detail_data;
-    const desc_html = spot_detail.desc.split('\n').map(line => `<p>${line}</p>`).join('');
-    const image_html  = spot_detail.images.map(image_url => `<a target="_blank" href="./gallery/${image_url}"><img src="./gallery/${image_url}"></a>`)
-    const images_html = spot_detail.images ? `<div id="spot-detail-images">${image_html.join('')}</div>` : '';
-
-    document.getElementById('spot-detail-content').innerHTML =
-      `<h2>${spot_detail.name}</h2><p>${spot_detail.theme}</p>${images_html}` +
-      `<h3>特徴</h3>${desc_html}<p>情報提供 - ${spot_detail.author}</p>` +
-      `<h3>経路</h3><p>${spot_detail.kind} - ${spot_detail.address}</p>` +
-      `<p><a target="_blank" href="${spot_detail.google_maps_url}">Google マップで開く</a></p><p><a target="_blank" href="${spot_detail.apple_maps_url}">Apple マップで開く</a></p>`;
+    const spot_detail_elements = create_spot_detail_of(spots[spot_name].detail_data);
+    document.getElementById('spot-detail-content').replaceChildren(...spot_detail_elements);
 
     document.getElementById('spot-is-detail-view').checked = true;
   });
