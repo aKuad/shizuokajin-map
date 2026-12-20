@@ -1,4 +1,5 @@
 [
-{"name":"スポット名1","theme":"静岡の◯◯","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分A","address":"○○市○○区","images":["sample-gallery-1.webp","sample-gallery-2.webp"],"google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.60,137.70]},
-{"name":"スポット名2","theme":"静岡の◯◯","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分B","address":"○○市○○区","images":[],"google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.55,137.70]}
+{"name":"カフェシティ ハミングバード","theme":"静岡のあったかグルメ","desc":"(スポット詳細)\n放送内容に沿っていますが、まだ確認のとれていないテスト用データです","author":"(掲載未承諾)","kind":"カフェ","address":"沼津市大諏訪207-1","images":[],"google_map_url":"https://maps.app.goo.gl/qEqpgU5X5rEc1Z7GA","apple_maps_url":"https://maps.apple.com/place?place-id=IB9645E368894FFE0","coordinates":[35.113114, 138.826985]},
+{"name":"自家製生パスタ専門店 スパ１世","theme":"静岡のあったかグルメ","desc":"(スポット詳細)\n放送内容に沿っていますが、まだ確認のとれていないテスト用データです","author":"(掲載未承諾)","kind":"パスタ屋","address":"浜松市中央区佐鳴台4丁目36-18","images":[],"google_map_url":"https://maps.app.goo.gl/dd5G5E6XcXGC4SHm8","apple_maps_url":"https://maps.apple.com/place?place-id=I86BB81F710742055","coordinates":[34.712248, 137.700750]},
+{"name":"元祖鍋焼うどん 村田屋","theme":"静岡のあったかグルメ","desc":"(スポット詳細)\n放送内容に沿っていますが、まだ確認のとれていないテスト用データです","author":"(掲載未承諾)","kind":"うどん屋","address":"富士宮市西町10-13","images":[],"google_map_url":"https://maps.app.goo.gl/kHNBFmVfmXYazNWo6","apple_maps_url":"https://maps.apple.com/place?place-id=I26F5CD1C266077A5","coordinates":[35.226208, 138.605979]}
 ]
