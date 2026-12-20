@@ -178,8 +178,8 @@ a {
 #category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
 
 
-/*  */
-#list-filters {
+/* Map control - Text search and sort */
+#list-search-and-sort {
   display: flex;
   flex-wrap: nowrap;
   gap: 1rem;
