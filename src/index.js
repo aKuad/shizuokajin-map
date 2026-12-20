@@ -23,28 +23,25 @@ window.addEventListener("load", async () => {
 
   // Spots data preparing
   /**
-   * @typedef {SpotDataCollection}
-   * @property {Object} detail_data Spot detail data dictionary - came from JSON
-   * @property {HTMLAnchorElement} list_elem HTML element of view on spot list
-   * @property {Marker} marker Map marker of the spot on map
-   */
-  /**
-   * @type {Object<string, SpotDataCollection>}
+   * @type {Object<string, HTMLAnchorElement>}
    */
   const spots = {};
 
   function register_as_spots(spots_array, category) {
-    spots_array.forEach(detail_data => {
-      const list_elem = create_spot_list_item_of(detail_data, category);
-      document.getElementById('spot-list').appendChild(list_elem);
+    spots_array.forEach(spot_data => {
+      const spot_list_item = create_spot_list_item_of(spot_data, category);
+      document.getElementById('spot-list').appendChild(spot_list_item);
 
       const marker_icon = new DefaultIcon();
       marker_icon.options.className = `map-marker-${category}`;
-      const marker = new Marker(detail_data.coordinates, { icon: marker_icon });
-      marker.on('click', () => list_elem.click());
+      const marker = new Marker(spot_data.coordinates, { icon: marker_icon });
+      marker.on('click', () => spot_list_item.click());
       marker.addTo(map_main);
+      spot_list_item.marker = marker;
 
-      spots[detail_data.name] = { detail_data, list_elem, marker };
+      spot_list_item.spot_data = spot_data;
+
+      spots[spot_data.name] = spot_list_item;
     });
   }
 
@@ -70,7 +67,7 @@ window.addEventListener("load", async () => {
       return;
     }
 
-    const spot_detail_elements = create_spot_detail_of(spots[spot_name].detail_data);
+    const spot_detail_elements = create_spot_detail_of(spots[spot_name].spot_data);
     document.getElementById('spot-detail-content').replaceChildren(...spot_detail_elements);
 
     document.getElementById('spot-is-detail-view').checked = true;
