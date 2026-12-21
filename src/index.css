@@ -221,8 +221,8 @@ label:has(#list-sort-by) {
 }
 #list-sort-by {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -2px;  /* Adjust for border line width */
+  left: -2px;
   width: 3rem;
   height: 3rem;
 
