@@ -27,8 +27,13 @@ window.addEventListener("load", async () => {
    */
   const spots = {};
 
-  function register_as_spots(spots_array, category) {
-    spots_array.forEach(spot_data => {
+  /**
+   * @type {HTMLAnchorElement[]}
+   */
+  const spots_array = [];
+
+  function register_as_spots(spots_data, category) {
+    spots_data.forEach(spot_data => {
       const spot_list_item = create_spot_list_item_of(spot_data, category);
       document.getElementById('spot-list').appendChild(spot_list_item);
 
@@ -42,12 +47,38 @@ window.addEventListener("load", async () => {
       spot_list_item.spot_data = spot_data;
 
       spots[spot_data.name] = spot_list_item;
+      spots_array.push(spot_list_item);
     });
   }
 
   await fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat'));
   await fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience'));
   await fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'));
+
+
+  // Spot list sorting
+  document.getElementById('list-sort-by').addEventListener('change', e => {
+    const ja_comparator = Intl.Collator('ja', { numeric: true }).compare;
+
+    switch(e.target.value) {
+      case 'spot-name':
+        spots_array.sort((a, b) => ja_comparator(a.spot_data.name, b.spot_data.name));
+        break;
+
+      case 'address':
+        spots_array.sort((a, b) => ja_comparator(a.spot_data.address, b.spot_data.address));
+        break;
+
+      case 'near-from-here':
+        // Under construction
+        break;
+
+      default:
+        break;
+    }
+
+    document.getElementById('spot-list').replaceChildren(...spots_array);
+  });
 
 
   // Detail view print
