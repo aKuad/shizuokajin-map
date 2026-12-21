@@ -4,6 +4,8 @@
 
 import { DefaultIcon, LeafletMap, Marker, TileLayer } from './leaflet/leaflet.js';
 
+import { create_spot_list_item_of, create_spot_detail_of } from './util.js';
+
 
 window.addEventListener("load", async () => {
   // Map init
@@ -21,42 +23,64 @@ window.addEventListener("load", async () => {
 
   // Spots data preparing
   /**
-   * @typedef {SpotDataCollection}
-   * @property {Object} detail_data Spot detail data dictionary - came from JSON
-   * @property {HTMLAnchorElement} list_elem HTML element of view on spot list
-   * @property {Marker} marker Map marker of the spot on map
-   */
-  /**
-   * @type {Object<string, SpotDataCollection>}
+   * @type {Object<string, HTMLAnchorElement>}
    */
   const spots = {};
 
-  function register_as_spots(spots_array, category) {
-    spots_array.forEach(detail_data => {
-      const thumbnail = detail_data.images.length ? `./gallery/${detail_data.images[0]}` : "./icons/no-image.svg";
-      const str_to_elem_converter = document.createElement('div');
-      str_to_elem_converter.innerHTML =
-        `<a href="#${detail_data.name}" class="spot-item-category-${category}"><article>` +
-        `<img src="${thumbnail}">` +
-        `<h2>${detail_data.name}</h2>` +
-        `<p>${detail_data.theme} - ${detail_data.address}</p>` +
-        `</article></a>`;
-      const list_elem = str_to_elem_converter.firstElementChild;
-      document.getElementById('spot-list').appendChild(list_elem);
+  /**
+   * @type {HTMLAnchorElement[]}
+   */
+  const spots_array = [];
+
+  function register_as_spots(spots_data, category) {
+    spots_data.forEach(spot_data => {
+      const spot_list_item = create_spot_list_item_of(spot_data, category);
+      document.getElementById('spot-list').appendChild(spot_list_item);
 
       const marker_icon = new DefaultIcon();
       marker_icon.options.className = `map-marker-${category}`;
-      const marker = new Marker(detail_data.coordinates, { icon: marker_icon });
-      marker.on('click', () => list_elem.click());
+      const marker = new Marker(spot_data.coordinates, { icon: marker_icon });
+      marker.on('click', () => spot_list_item.click());
       marker.addTo(map_main);
+      spot_list_item.marker = marker;
 
-      spots[detail_data.name] = { detail_data, list_elem, marker };
+      spot_list_item.spot_data = spot_data;
+
+      spots[spot_data.name] = spot_list_item;
+      spots_array.push(spot_list_item);
     });
   }
 
-  await fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat'));
-  await fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience'));
-  await fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'));
+  const data_fetch_promises = [
+    fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat')),
+    fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience')),
+    fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'))
+  ];
+
+
+  // Spot list sorting
+  document.getElementById('list-sort-by').addEventListener('change', e => {
+    const ja_comparator = Intl.Collator('ja', { numeric: true }).compare;
+
+    switch(e.target.value) {
+      case 'spot-name':
+        spots_array.sort((a, b) => ja_comparator(a.spot_data.name, b.spot_data.name));
+        break;
+
+      case 'address':
+        spots_array.sort((a, b) => ja_comparator(a.spot_data.address, b.spot_data.address));
+        break;
+
+      case 'near-from-here':
+        // Under construction
+        break;
+
+      default:
+        break;
+    }
+
+    document.getElementById('spot-list').replaceChildren(...spots_array);
+  });
 
 
   // Detail view print
@@ -76,24 +100,11 @@ window.addEventListener("load", async () => {
       return;
     }
 
-    const spot_detail = spots[spot_name].detail_data;
-    const desc_html = spot_detail.desc.split('\n').map(line => `<p>${line}</p>`).join('');
-    const image_html  = spot_detail.images.map(image_url => `<a target="_blank" href="./gallery/${image_url}"><img src="./gallery/${image_url}"></a>`)
-    const images_html = spot_detail.images ? `<div id="spot-detail-images">${image_html.join('')}</div>` : '';
-
-    document.getElementById('spot-detail-content').innerHTML =
-      `<h2>${spot_detail.name}</h2><p>${spot_detail.theme}</p>${images_html}` +
-      `<h3>特徴</h3>${desc_html}<p>情報提供 - ${spot_detail.author}</p>` +
-      `<h3>経路</h3><p>${spot_detail.kind} - ${spot_detail.address}</p>` +
-      `<p><a target="_blank" href="${spot_detail.google_maps_url}">Google マップで開く</a></p><p><a target="_blank" href="${spot_detail.apple_maps_url}">Apple マップで開く</a></p>`;
+    const spot_detail_elements = create_spot_detail_of(spots[spot_name].spot_data);
+    document.getElementById('spot-detail-content').replaceChildren(...spot_detail_elements);
 
     document.getElementById('spot-is-detail-view').checked = true;
   });
-
-
-  // Dispatch detail print when load with hash existing URL
-  if(location.hash)
-    window.dispatchEvent(new HashChangeEvent('hashchange', { newURL: location.href }));
 
 
   // Detail view closing
@@ -104,5 +115,16 @@ window.addEventListener("load", async () => {
   document.querySelector('#spot-detail > button').addEventListener('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
     history.pushState(null, '', location.pathname); // Remove URL '#...'
+  });
+
+
+  // Virtual event dispatching for page init completion
+  Promise.all(data_fetch_promises).then(() => {
+    // Sort spot items
+    document.getElementById('list-sort-by').dispatchEvent(new Event('change'));
+
+    // Detail print when load with hash existing URL
+    if(location.hash)
+      window.dispatchEvent(new HashChangeEvent('hashchange', { newURL: location.href }));
   });
 });

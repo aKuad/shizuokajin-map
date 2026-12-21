@@ -32,6 +32,16 @@
         <label><input type="radio" name="category-select" id="category-experience"><div></div></label>
         <label><input type="radio" name="category-select" id="category-view"><div></div></label>
       </nav>
+      <div id="list-search-and-sort">
+        <div><input type="text" id="list-search" placeholder="検索 (実装中)"></div>
+        <label for="list-sort-by">
+          <select id="list-sort-by">
+            <option value="spot-name"     >スポット名順 (五十音)</option>
+            <option value="address"       >住所順 (五十音)</option>
+            <option value="near-from-here">ここから近い順 (未実装)</option>
+          </select>
+        </label>
+      </div>
       <input type="checkbox" id="spot-is-detail-view">
       <div id="spot-list"></div>
       <div id="spot-detail">
