@@ -51,9 +51,11 @@ window.addEventListener("load", async () => {
     });
   }
 
-  await fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat'));
-  await fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience'));
-  await fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'));
+  const data_fetch_promises = [
+    fetch('/data/eat.json'       ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'eat')),
+    fetch('/data/experience.json').then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'experience')),
+    fetch('/data/view.json'      ).then(res => res.json()).then(spots_raw => register_as_spots(spots_raw, 'view'))
+  ];
 
 
   // Spot list sorting
@@ -105,11 +107,6 @@ window.addEventListener("load", async () => {
   });
 
 
-  // Dispatch detail print when load with hash existing URL
-  if(location.hash)
-    window.dispatchEvent(new HashChangeEvent('hashchange', { newURL: location.href }));
-
-
   // Detail view closing
   map_main.on('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
@@ -118,5 +115,16 @@ window.addEventListener("load", async () => {
   document.querySelector('#spot-detail > button').addEventListener('click', () => {
     document.getElementById('spot-is-detail-view').checked = false;
     history.pushState(null, '', location.pathname); // Remove URL '#...'
+  });
+
+
+  // Virtual event dispatching for page init completion
+  Promise.all(data_fetch_promises).then(() => {
+    // Sort spot items
+    document.getElementById('list-sort-by').dispatchEvent(new Event('change'));
+
+    // Detail print when load with hash existing URL
+    if(location.hash)
+      window.dispatchEvent(new HashChangeEvent('hashchange', { newURL: location.href }));
   });
 });
