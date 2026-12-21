@@ -229,6 +229,9 @@ label:has(#list-sort-by) {
   opacity: 0;
   cursor: pointer;
 }
+#list-sort-by > option {
+  font-size: 1.618em;
+}
 
 
 /* Map control - List content container */
