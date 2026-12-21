@@ -197,8 +197,9 @@ div:has(#list-search) {
 
   font-family: inherit;
   font-size: 1.618rem;
-  padding: 0 1rem;
+  padding: 0 1rem 0 1.8em;
 
+  background: url(./icons/search.svg) 0.8rem 50% / 1.618rem 1.618rem no-repeat;
   background-color: hsl(0, 0%, 95%);
   border: 2px solid hsl(0, 0%, 80%);
   border-radius: 1.5rem;
@@ -213,8 +214,8 @@ label:has(#list-sort-by) {
   box-sizing: border-box;
   width: 3rem;
   height: 3rem;
-  background: url(./icons/sort.svg) center / 1.618rem 1.618rem no-repeat;
 
+  background: url(./icons/sort.svg) center / 1.618rem 1.618rem no-repeat;
   background-color: hsl(0, 0%, 95%);
   border: 2px solid hsl(0, 0%, 80%);
   border-radius: 1.5rem;
