@@ -1,4 +1,4 @@
 [
-{"name":"スポット名3","theme":"静岡の◯◯","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分C","address":"○○市○○区","images":["sample-gallery-1.webp","sample-gallery-2.webp"],"google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.60,137.75]},
-{"name":"スポット名4","theme":"静岡の◯◯","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分D","address":"○○市○○区","images":[],"google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.55,137.75]}
+{"name":"スポット名3","name_read":"すぽっとめい3","theme":"静岡の◯◯","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分C","address":"○○市○○区","images":["sample-gallery-1.webp","sample-gallery-2.webp"],"google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.60,137.75]},
+{"name":"スポット名4","name_read":"すぽっとめい4","theme":"静岡の◯◯","desc":"スポット詳細","author":"ラジオネーム","kind":"施設区分D","address":"○○市○○区","images":[],"google_map_url":"https://maps.google.com","apple_maps_url":"https://maps.apple.com/","coordinates":[34.55,137.75]}
 ]
