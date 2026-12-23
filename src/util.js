@@ -40,11 +40,17 @@ export function create_spot_detail_of(spot_data) {
   const image_html  = spot_data.images.map(image_url => `<a target="_blank" href="./gallery/${image_url}"><img src="./gallery/${image_url}"></a>`)
   const images_html = spot_data.images ? `<div id="spot-detail-images">${image_html.join('')}</div>` : '';
 
+  const city_length  = spot_data.address.search(/[0-9]/);
+  const city         = spot_data.address.slice(0, city_length);
+  const land_number  = spot_data.address.slice(city_length);
+  const address_html = `<ruby>${city}<rp>(</rp><rt>${spot_data.address_read}</rt><rp>)</rp></ruby>${land_number}`
+
   const str_to_elem_converter = document.createElement('div');
   str_to_elem_converter.innerHTML =
-    `<h2>${spot_data.name}</h2><p>${spot_data.theme}</p>${images_html}` +
+    `<h2>${spot_data.name}</h2>` +
+    `<p>${spot_data.theme}</p>${images_html}` +
     `<h3>特徴</h3>${desc_html}<p>情報提供 - ${spot_data.author}</p>` +
-    `<h3>経路</h3><p>${spot_data.kind} - ${spot_data.address}</p>` +
+    `<h3>経路</h3><p>${spot_data.kind} - ${address_html}</p>` +
     `<p><a target="_blank" href="${spot_data.google_maps_url}">Google マップで開く</a></p><p><a target="_blank" href="${spot_data.apple_maps_url}">Apple マップで開く</a></p>`;
 
   return str_to_elem_converter.children;

@@ -64,11 +64,11 @@ window.addEventListener("load", async () => {
 
     switch(e.target.value) {
       case 'spot-name':
-        spots_array.sort((a, b) => ja_comparator(a.spot_data.name, b.spot_data.name));
+        spots_array.sort((a, b) => ja_comparator(a.spot_data.name_read, b.spot_data.name_read));
         break;
 
       case 'address':
-        spots_array.sort((a, b) => ja_comparator(a.spot_data.address, b.spot_data.address));
+        spots_array.sort((a, b) => ja_comparator(a.spot_data.address_read, b.spot_data.address_read));
         break;
 
       case 'near-from-here':
