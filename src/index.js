@@ -71,6 +71,14 @@ window.addEventListener("load", async () => {
         spots_array.sort((a, b) => ja_comparator(a.spot_data.address_read, b.spot_data.address_read));
         break;
 
+      case 'theme-date':
+        spots_array.sort((a, b) => {
+          // When same theme_date, fallback to spot name sort
+          return ja_comparator(a.spot_data.theme_date, b.spot_data.theme_date) * -1 ||  // -1 for newer first order
+                 ja_comparator(a.spot_data.name_read , b.spot_data.name_read);
+        });
+        break;
+
       case 'near-from-here':
         // Under construction
         break;
