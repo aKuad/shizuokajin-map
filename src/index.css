@@ -177,6 +177,34 @@ a {
 #category-select > label:has(#category-view)       { background-color: hsl(150, 100%, 90%); }
 #category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
 
+#category-text-all, #category-text-eat, #category-text-experience, #category-text-view {
+  position: absolute;
+  height: 2em;
+  top: -3em;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 1.618rem;
+  white-space: nowrap;
+  line-height: 2em;
+  padding: 0 1em;
+
+  background-color: hsl(0, 0%, 95%);
+  box-shadow: 0 0 1em hsl(0, 0%, 50%);
+  border-radius: 1em;
+}
+*:has(#category-all:checked)        #category-text-all,
+*:has(#category-eat:checked)        #category-text-eat,
+*:has(#category-experience:checked) #category-text-experience,
+*:has(#category-view:checked)       #category-text-view {
+  animation: 2.4s ease-in-out category-text-slide;
+}
+@keyframes category-text-slide {
+  from        { top: -3em; }
+  8.3%, 91.6% { top:  1em;}
+  to          { top: -3em; }
+}
+
 
 /* Map control - Text search and sort */
 #list-search-and-sort {
