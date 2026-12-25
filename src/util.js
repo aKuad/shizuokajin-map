@@ -48,7 +48,7 @@ export function create_spot_detail_of(spot_data) {
   const str_to_elem_converter = document.createElement('div');
   str_to_elem_converter.innerHTML =
     `<h2>${spot_data.name}</h2>` +
-    `<p>${spot_data.theme}</p>${images_html}` +
+    `<p>${spot_data.theme} - ${spot_data.theme_date}放送</p>${images_html}` +
     `<h3>特徴</h3>${desc_html}<p>情報提供 - ${spot_data.author}</p>` +
     `<h3>経路</h3><p>${spot_data.kind} - ${address_html}</p>` +
     `<p><a target="_blank" href="${spot_data.google_maps_url}">Google マップで開く</a></p><p><a target="_blank" href="${spot_data.apple_maps_url}">Apple マップで開く</a></p>`;
