@@ -5,6 +5,7 @@
 import { DefaultIcon, LeafletMap, Marker, TileLayer } from './leaflet/leaflet.js';
 
 import { create_spot_list_item_of, create_spot_detail_of } from './util.js';
+// import { create_spot_list_item_of, create_spot_detail_of, get_geo_coordinates } from './util.js';
 
 
 window.addEventListener("load", async () => {
@@ -59,7 +60,7 @@ window.addEventListener("load", async () => {
 
 
   // Spot list sorting
-  document.getElementById('list-sort-by').addEventListener('change', e => {
+  document.getElementById('list-sort-by').addEventListener('change', async e => {
     const ja_comparator = Intl.Collator('ja', { numeric: true }).compare;
 
     switch(e.target.value) {
@@ -80,7 +81,11 @@ window.addEventListener("load", async () => {
         break;
 
       case 'near-from-here':
-        // Under construction
+        try {
+          const coordinates = await get_geo_coordinates();
+        } catch(_) {
+          e.preventDefault();
+        }
         break;
 
       default:
@@ -115,13 +120,39 @@ window.addEventListener("load", async () => {
   });
 
 
+  // Selected spot focus
+  window.addEventListener('hashchange', e => {
+    // Marker color reset
+    const spot_name_old = e.oldURL ? decodeURI(new URL(e.oldURL).hash).slice(1) : ''; // slice() for remove first '#'
+    if(spot_name_old) {
+      const marker_icon_old = spots[spot_name_old].marker.getIcon();
+      marker_icon_old.options.className = marker_icon_old.options.className.replace(/-current$/, '');
+      spots[spot_name_old].marker.setIcon(marker_icon_old);
+    }
+
+    // Marker color set to red
+    const spot_name_new = e.newURL ? decodeURI(new URL(e.newURL).hash).slice(1) : '';
+    if(spot_name_new) {
+      const marker_icon_new = spots[spot_name_new].marker.getIcon();
+      marker_icon_new.options.className += '-current';
+      spots[spot_name_new].marker.setIcon(marker_icon_new);
+    }
+  });
+
+
   // Detail view closing
   map_main.on('click', () => {
-    document.getElementById('spot-is-detail-view').checked = false;
+    window.dispatchEvent(new HashChangeEvent('hashchange', {
+      oldURL: location.href,
+      newURL: location.href.replace(/#.*$/, '')
+    }));
     history.pushState(null, '', location.pathname); // Remove URL '#...'
   });
   document.querySelector('#spot-detail > button').addEventListener('click', () => {
-    document.getElementById('spot-is-detail-view').checked = false;
+    window.dispatchEvent(new HashChangeEvent('hashchange', {
+      oldURL: location.href,
+      newURL: location.href.replace(/#.*$/, '')
+    }));
     history.pushState(null, '', location.pathname); // Remove URL '#...'
   });
 
