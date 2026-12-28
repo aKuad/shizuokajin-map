@@ -5,7 +5,6 @@
 import { DefaultIcon, LeafletMap, Marker, TileLayer } from './leaflet/leaflet.js';
 
 import { create_spot_list_item_of, create_spot_detail_of } from './util.js';
-// import { create_spot_list_item_of, create_spot_detail_of, get_geo_coordinates } from './util.js';
 
 
 window.addEventListener("load", async () => {
@@ -81,11 +80,7 @@ window.addEventListener("load", async () => {
         break;
 
       case 'near-from-here':
-        try {
-          const coordinates = await get_geo_coordinates();
-        } catch(_) {
-          e.preventDefault();
-        }
+        // Under construction
         break;
 
       default:
