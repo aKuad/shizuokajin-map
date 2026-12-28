@@ -117,21 +117,45 @@ window.addEventListener("load", async () => {
 
   // Selected spot focus
   window.addEventListener('hashchange', e => {
-    // Marker color reset
-    const spot_name_old = e.oldURL ? decodeURI(new URL(e.oldURL).hash).slice(1) : ''; // slice() for remove first '#'
-    if(spot_name_old) {
-      const marker_icon_old = spots[spot_name_old].marker.getIcon();
-      marker_icon_old.options.className = marker_icon_old.options.className.replace(/-current$/, '');
-      spots[spot_name_old].marker.setIcon(marker_icon_old);
-    }
+    if(!e.newURL) return;
+
+    const spot_name_new = decodeURI(new URL(e.newURL).hash).slice(1);
+    if(!spot_name_new) return;
 
     // Marker color set to red
-    const spot_name_new = e.newURL ? decodeURI(new URL(e.newURL).hash).slice(1) : '';
-    if(spot_name_new) {
-      const marker_icon_new = spots[spot_name_new].marker.getIcon();
-      marker_icon_new.options.className += '-current';
-      spots[spot_name_new].marker.setIcon(marker_icon_new);
+    const marker_icon_new = spots[spot_name_new].marker.getIcon();
+    marker_icon_new.options.className += '-current';
+    spots[spot_name_new].marker.setIcon(marker_icon_new);
+
+    // Map view move to selected spot
+    document.getElementById('spot-is-detail-view').checked = true;
+    const spot_coordinates = spots[spot_name_new].spot_data.coordinates;
+    if(window.innerWidth < 768) {
+      // For mobile view
+      const offset_y_px  = map_main.getSize().y / 1.618 / 2; // (y / 1.618) ... control panel height
+      const focus_point  = map_main.project(spot_coordinates).add([0, offset_y_px]);
+      const focus_latlng = map_main.unproject(focus_point);
+      map_main.panTo(focus_latlng);
+    } else {
+      // For PC view
+      const offset_x_px  = 480 / 2;  // 480px = 30rem ... control panel width
+      const focus_point  = map_main.project(spot_coordinates).add([-offset_x_px, 0]);
+      const focus_latlng = map_main.unproject(focus_point);
+      map_main.panTo(focus_latlng);
     }
+  });
+
+
+  // Focusing marker reset
+  window.addEventListener('hashchange', e => {
+    if(!e.oldURL) return;
+
+    const spot_name_old = decodeURI(new URL(e.oldURL).hash).slice(1); // slice() for remove first '#'
+    if(!spot_name_old) return;
+
+    const marker_icon_old = spots[spot_name_old].marker.getIcon();
+    marker_icon_old.options.className = marker_icon_old.options.className.replace(/-current$/, '');
+    spots[spot_name_old].marker.setIcon(marker_icon_old);
   });
 
 
