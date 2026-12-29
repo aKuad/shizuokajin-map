@@ -55,3 +55,20 @@ export function create_spot_detail_of(spot_data) {
 
   return str_to_elem_converter.children;
 }
+
+
+/**
+ * Get geological coordinate from device
+ *
+ * @async
+ * @returns {Promise<number[]>} Received coordinates from device
+ */
+export function get_geo_coordinates() {
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(pos => {
+      resolve([pos.coords.latitude, pos.coords.longitude]);
+    }, error => {
+      reject(error.message);
+    });
+  });
+}
