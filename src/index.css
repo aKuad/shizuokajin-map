@@ -177,7 +177,7 @@ a {
 #category-select > label:has(#category-view)       { background-color: hsl(150, 100%, 90%); }
 #category-select > label:not(:has(input:checked))  { background-color: transparent !important; }
 
-#category-text-all, #category-text-eat, #category-text-experience, #category-text-view {
+#category-text-all, #category-text-eat, #category-text-experience, #category-text-view, #geo-position-fail-mes {
   position: absolute;
   height: 2em;
   top: -3em;
@@ -193,10 +193,14 @@ a {
   box-shadow: 0 0 1em hsl(0, 0%, 50%);
   border-radius: 1em;
 }
+#geo-position-fail-mes {
+  background-color: hsl(0, 100%, 90%);
+}
 *:has(#category-all:checked)        #category-text-all,
 *:has(#category-eat:checked)        #category-text-eat,
 *:has(#category-experience:checked) #category-text-experience,
-*:has(#category-view:checked)       #category-text-view {
+*:has(#category-view:checked)       #category-text-view,
+.geo-position-fail-mes-view {
   animation: 2.4s ease-in-out category-text-slide;
 }
 @keyframes category-text-slide {

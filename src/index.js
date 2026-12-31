@@ -4,7 +4,7 @@
 
 import { DefaultIcon, LeafletMap, Marker, TileLayer } from './leaflet/leaflet.js';
 
-import { create_spot_list_item_of, create_spot_detail_of } from './util.js';
+import { create_spot_list_item_of, create_spot_detail_of, get_geo_coordinates } from './util.js';
 
 
 window.addEventListener("load", async () => {
@@ -59,7 +59,7 @@ window.addEventListener("load", async () => {
 
 
   // Spot list sorting
-  document.getElementById('list-sort-by').addEventListener('change', e => {
+  document.getElementById('list-sort-by').addEventListener('change', async e => {
     const ja_comparator = Intl.Collator('ja', { numeric: true }).compare;
 
     switch(e.target.value) {
@@ -80,7 +80,23 @@ window.addEventListener("load", async () => {
         break;
 
       case 'near-from-here':
-        // Under construction
+        try {
+          const coordinates = await get_geo_coordinates();
+          const METERS_PER_LAT = 111000;  // at around 35deg north (Shizuoka pref., Japan)
+          const METERS_PER_LON = 91000;   //
+          spots_array.forEach(spot => {
+            const d_lat = (coordinates[0] - spot.spot_data.coordinates[0]) * METERS_PER_LAT;
+            const d_lon = (coordinates[1] - spot.spot_data.coordinates[1]) * METERS_PER_LON;
+            spot.spot_data.distance = Math.sqrt(d_lat * d_lat + d_lon * d_lon);
+          });
+          spots_array.sort((a, b) => a.spot_data.distance - b.spot_data.distance);
+        } catch(_) {
+          e.preventDefault();
+          document.getElementById('geo-position-fail-mes').classList.add('geo-position-fail-mes-view');
+          setTimeout(() => {
+            document.getElementById('geo-position-fail-mes').classList.remove('geo-position-fail-mes-view');
+          }, 2500); // Animation duration 2.4s, add 0.1s for margin
+        }
         break;
 
       default:
